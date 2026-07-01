@@ -1,3 +1,4 @@
+import type { ITeam } from "../interfaces/ITeam.js";
 import type { DefenderOrUndefined } from "../types/DefenderOrUndefined.js";
 import type { GoalKeeperOrUndefined } from "../types/GoalKeeperOrUndefined.js";
 import type { MidFielderOrUndefined } from "../types/MidFielderOrUndefined.js";
@@ -11,7 +12,7 @@ import { Striker } from "./Striker.js";
 
 
 
-export class Team {
+export class Team implements ITeam{
     private id: number;
     private name : string;
     private players: Player[];
@@ -62,7 +63,7 @@ export class Team {
         return player;
     }
 
-    public getGoallKeeper() : GoalKeeperOrUndefined {
+    public getGoalKeeper() : GoalKeeperOrUndefined {
         return this.players[0] as Goalkeeper;
     }
 

@@ -1,21 +1,23 @@
+import type { IScoreBoard } from "../interfaces/IScoreBoard.js";
+import type { ITeam } from "../interfaces/ITeam.js";
 import type { Team } from "./Team.js";
 
 
-export class ScoreBoard {
+export class ScoreBoard implements IScoreBoard{
     private score : Map<number, number> ;
 
     constructor() {
         this.score = new Map<number, number>();
     }
 
-    public incrementGoalScore(team : Team) {
+    public incrementGoalScore(team : ITeam) : void{
         const teamId  = team.getId();
 
         this.initializeTeamScore(teamId);
         this.score.set(teamId, this.getScore(teamId) + 1);
     }
 
-    public displayScore(team1 : Team, team2 : Team) {
+    public displayScore(team1 : ITeam, team2 : ITeam) : void {
         const teamId1 : number = team1.getId();
         const teamId2 : number = team2.getId();
 
@@ -23,7 +25,7 @@ export class ScoreBoard {
         console.log(`Score for team with team id : ${teamId2} is ${this.getScore(teamId2)}`);
     }
 
-    public declareWinner(team1 : Team, team2 : Team) : void {
+    public declareWinner(team1 : ITeam, team2 : ITeam) : void {
         const teamId1 = team1.getId();
         const teamId2 = team2.getId();
 

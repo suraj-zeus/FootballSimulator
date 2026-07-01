@@ -25,12 +25,14 @@ import { HindiCommentary } from "./classes/HindiCommentary.js";
 import { Match } from "./classes/Match.js";
 import { ScoreBoard } from "./classes/ScoreBoard.js";
 import type { ICommentary } from "./interfaces/ICommentary.js";
+import type { IMatch } from "./interfaces/IMatch.js";
+import type { IScoreBoard } from "./interfaces/IScoreBoard.js";
 
 function main() : void {
-    const scoreBoard : ScoreBoard = new ScoreBoard();
+    const scoreBoard : IScoreBoard = new ScoreBoard();
     const commentary : ICommentary = new HindiCommentary();
 
-    const match : Match = new Match(scoreBoard, commentary);
+    const match : IMatch = new Match(scoreBoard, commentary);
     match.startMatch();
 }
 

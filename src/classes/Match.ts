@@ -11,15 +11,18 @@ import type { MidFielderOrUndefined } from "../types/MidFielderOrUndefined.js";
 import type { StrikerOrUndefined } from "../types/StrikerOrUndefined.js";
 import type { DefenderOrUndefined } from "../types/DefenderOrUndefined.js";
 import type { GoalKeeperOrUndefined } from "../types/GoalKeeperOrUndefined.js";
+import type { IMatch } from "../interfaces/IMatch.js";
+import type { IScoreBoard } from "../interfaces/IScoreBoard.js";
+import type { ITeam } from "../interfaces/ITeam.js";
 
 
-export class Match {
-    private team1: Team;
-    private team2: Team;
-    private scoreBoard: ScoreBoard;
+export class Match implements IMatch{
+    private team1: ITeam;
+    private team2: ITeam;
+    private scoreBoard: IScoreBoard;
     private commentary: ICommentary;
 
-    constructor(scoreBoard: ScoreBoard, commetry: ICommentary) {
+    constructor(scoreBoard: IScoreBoard, commetry: ICommentary) {
         this.team1 = new Team(1, "Mumbai Indians");
         this.team2 = new Team(2, "Delhi Daredevil");
         this.scoreBoard = scoreBoard;
@@ -105,7 +108,7 @@ export class Match {
 
 
     // striker strikes the goal, defender tries to defend the goal
-    private strikeGoal( strikerTeam : Team, defenderTeam: Team) {
+    private strikeGoal( strikerTeam : ITeam, defenderTeam: ITeam) {
 
         // start with one of the player from team 1 to start kicking ball
         const p1: PlayerOrUndefined = strikerTeam.getRandomPlayer();
@@ -160,7 +163,7 @@ export class Match {
 
     // defender tries to defend the goal
     // if defend is successfull, score is not incremented for the striker team
-    private defendGoal(defenderTeam: Team): boolean {
+    private defendGoal(defenderTeam: ITeam): boolean {
         const probDefend: number = Math.random();
 
         if (probDefend > 0.5) {
@@ -177,13 +180,13 @@ export class Match {
     }
 
     // goal keeper saves the goal
-    private saveGoal(defenderTeam : Team) : boolean {
+    private saveGoal(defenderTeam : ITeam) : boolean {
          const probDefend: number = Math.random();
 
         if (probDefend > 0.5) {
             // defend this 
             console.log(`From ${defenderTeam.getTeamName()} : `);
-            const goalKeeper: GoalKeeperOrUndefined = defenderTeam.getGoallKeeper();
+            const goalKeeper: GoalKeeperOrUndefined = defenderTeam.getGoalKeeper();
             goalKeeper?.run();
             goalKeeper?.save();
             console.log();
