@@ -11,6 +11,6 @@ export class Defender extends Player implements IDefendable {
 
 
     public defend(): void {
-        console.log(`${this.name} has defended the goal`);
+        console.log(`${this.name} has defended`);
     }
 }
